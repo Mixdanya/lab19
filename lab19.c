@@ -3,17 +3,17 @@
 #include <math.h>
 #include <locale.h>
 
-typedef struct kinoseans
+typedef struct motorcycle
 {
-    char title[64];
-    char hall[32];
-    int hour;
-    int minute;
-    float price;
-} Kinoseans;
+    char brand[64];
+    int year;
+    char reg_date[16];
+    float power;
+    int damaged;
+} Motorcycle;
 
 double calc_func(double x);
-int write_kinoseans(const char* filename, Kinoseans* arr, int n);
+int write_motorcycles(const char* filename, Motorcycle* arr, int n);
 int task1();
 int task2();
 int task3();
@@ -88,15 +88,15 @@ int task2()
     return 0;
 }
 
-int write_kinoseans(const char* filename, Kinoseans* arr, int n)
+int write_motorcycles(const char* filename, Motorcycle* arr, int n)
 {
     FILE* out = fopen(filename, "w");
     int i;
     if (out == NULL) return 0;
     for (i = 0; i < n; i++)
     {
-        fprintf(out, "%s %s %02d %02d %.2f\n",
-            arr[i].title, arr[i].hall, arr[i].hour, arr[i].minute, arr[i].price);
+        fprintf(out, "%s %d %s %.1f %d\n",
+            arr[i].brand, arr[i].year, arr[i].reg_date, arr[i].power, arr[i].damaged);
     }
     fclose(out);
     return 1;
@@ -104,15 +104,16 @@ int write_kinoseans(const char* filename, Kinoseans* arr, int n)
 
 int task3()
 {
-    Kinoseans arr[3] = {
-        { "Домик_в_лесу", "Зал_1", 18, 30, 350.0f },
-        { "Зимняя_сказка", "Зал_2", 20, 15, 420.0f },
-        { "Космос", "Зал_3", 21, 45, 500.0f }
+    Motorcycle arr[4] = {
+        { "Yamaha_R1", 2020, "12.04.2021", 200.0f, 1 },
+        { "Honda_CBR600", 2018, "05.06.2019", 118.0f, 0 },
+        { "Kawasaki_Ninja", 2022, "20.03.2022", 150.0f, 1 },
+        { "Ducati_Panigale", 2021, "11.08.2021", 214.0f, 1 }
     };
-    printf("\nЗадание 3 (ДЗ)\n");
-    if (write_kinoseans("kinoseans.txt", arr, 3))
-        printf("Структуры записаны в файл kinoseans.txt.\n");
+    printf("\nЗадание 3 (ДЗ, вариант 20: запись Мотоцикл)\n");
+    if (write_motorcycles("motorcycles.txt", arr, 4))
+        printf("Структуры записаны в файл motorcycles.txt.\n");
     else
-        printf("Ошибка записи в файл kinoseans.txt.\n");
+        printf("Ошибка записи в файл motorcycles.txt.\n");
     return 0;
 }
