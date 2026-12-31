@@ -39,7 +39,7 @@ int task1()
     out = fopen("number.txt", "w");
     if (out == NULL)
     {
-        printf("Ошибка открытия файла number.txt\n");
+        printf("Ошибка открытия файла.\n");
         return 0;
     }
     fprintf(out, "%d\n", 5);
@@ -48,12 +48,12 @@ int task1()
     out = fopen("number.txt", "a");
     if (out == NULL)
     {
-        printf("Ошибка дозаписи в файл number.txt\n");
+        printf("Ошибка открытия файла.\n");
         return 0;
     }
     fprintf(out, "%.2f\n", 12.56f);
     fclose(out);
-    printf("Файл number.txt успешно создан и дополнен.\n");
+    printf("Файл number.txt записан.\n");
     return 0;
 }
 
@@ -63,37 +63,37 @@ int task2()
     double a, b, h, x, y;
     int mode;
     printf("\nЗадание 2\n");
-    printf("Введите начало интервала, конец интервала и шаг: ");
-    if (scanf("%lf %lf %lf", &a, &b, &h) != 3 || a > b || h <= 0.0)
+    printf("Введите a, b и шаг h: ");
+    scanf("%lf %lf %lf", &a, &b, &h);
+    if (a > b || h <= 0)
     {
-        printf("Неверные параметры интервала.\n");
+        printf("Неверные данные.\n");
         return 0;
     }
-    printf("Выберите режим (1 - новый файл, 2 - дозапись): ");
-    if (scanf("%d", &mode) != 1) return 0;
+    printf("Режим (1 - новый файл, 2 - дозапись): ");
+    scanf("%d", &mode);
 
     out = fopen("temp.txt", (mode == 2) ? "a" : "w");
     if (out == NULL)
     {
-        printf("Ошибка открытия файла temp.txt\n");
+        printf("Ошибка открытия файла.\n");
         return 0;
     }
-    for (x = a; x <= b + 1e-9; x += h)
+    for (x = a; x <= b + 0.000001; x += h)
     {
         y = calc_func(x);
         fprintf(out, "%.4lf %.4lf\n", x, y);
     }
     fclose(out);
-    printf("Результаты табулирования записаны в temp.txt.\n");
+    printf("Записано в temp.txt.\n");
     return 0;
 }
 
 int write_motorcycles(const char* filename, Motorcycle* arr, int n)
 {
     FILE* out = fopen(filename, "w");
-    int i;
     if (out == NULL) return 0;
-    for (i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)
     {
         fprintf(out, "%s %d %s %.1f %d\n",
             arr[i].brand, arr[i].year, arr[i].reg_date, arr[i].power, arr[i].damaged);
@@ -110,10 +110,10 @@ int task3()
         { "Kawasaki_Ninja", 2022, "20.03.2022", 150.0f, 1 },
         { "Ducati_Panigale", 2021, "11.08.2021", 214.0f, 1 }
     };
-    printf("\nЗадание 3 (ДЗ, вариант 20: запись Мотоцикл)\n");
+    printf("\nЗадание 3\n");
     if (write_motorcycles("motorcycles.txt", arr, 4))
-        printf("Структуры записаны в файл motorcycles.txt.\n");
+        printf("Записано в motorcycles.txt.\n");
     else
-        printf("Ошибка записи в файл motorcycles.txt.\n");
+        printf("Ошибка записи.\n");
     return 0;
 }
